@@ -133,6 +133,7 @@ func TestPermitExpiryCannotExceedWindow(t *testing.T) {
 func TestDispatchCapacityIncludesManifestLines(t *testing.T) {
 	ctx := baseline()
 	ctx.Values = []int64{30, 40}
+	check(t).allowed(EvaluateDispatchFitsVessel(ctx))
 	ctx.Values = append(ctx.Values, 1)
 	checkDenied(t, "dispatch_over_capacity").denied(EvaluateDispatchFitsVessel(ctx))
 }
